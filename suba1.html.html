@@ -1,0 +1,113 @@
+<!-- contact.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Frames of Life</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+        header {
+            background: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        form {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+        button {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+input[type="submit"] {
+            width: 30%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Contact Us</h1>
+</header>
+
+<form action="submit.php" method="POST">
+     <label>Username:</label><br>
+        <input type="text" name="username" maxlength="20" required><br><br>
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+        <label>Password:</label><br>
+         <input type="password" name="password" maxlength="12" required><br><br>
+        <label>Phone Number:</label><br>
+        <input type="text" name="phone" maxlength="10" required><br><br>
+        <label>Date of Booking:</label><br>
+        <input type="date" name="dob" required><br><br>
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="male" required> Male<br>
+        <input type="radio" name="gender" value="female" required> Female<br><br>
+        <label>Select Photography Type:</label><br>
+        <select name="photo-type" required>
+            <option value="">--Select--</option>
+            <option value="nature">Nature</option>
+            <option value="wildlife">Wildlife</option>
+            <option value="landscape">Landscape</option>
+            <option value="travel">Travel</option>
+        </select>
+        <br><br>
+        <label>
+            <input type="checkbox" name="updates" required>
+            I agree to receive updates
+        </label>
+        <br><br>
+        <label>Your Message:</label><br>
+        <textarea name="message" rows="5" cols="40"required></textarea><br><br>
+        <input type="submit" value="Submit">
+
+</form>
+
+</body>
+</html>
+
+<!-- submit.php -->
+<?php
+if($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $name = $_POST['username'];
+    $email = $_POST['email'];
+    $msg = $_POST['message'];
+
+    // Display submitted values
+    echo "<h2>Thank you, $name!</h2>";
+    echo "<p>Your message has been received.</p>";
+    echo "<p><strong>Email:</strong> $email</p>";
+    echo "<p><strong>Message:</strong> $msg</p>";
+}
+?>
